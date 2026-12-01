@@ -48,8 +48,8 @@ pub fn eval(dt: Real, duration: Real) -> io::Result<()> {
         let a = Vector::<Acc>::new_acceleration(&r);
 
         // Calculates a timestep over the vector for Forward Euler.
-        r = r + (v.to_pos(dt));
-        v = v + (a.to_vel(dt));
+        r = r + v.to_pos(dt);
+        v = v + a.to_vel(dt);
     }
     
     let e = v.kinetic_energy() + r.potential_energy();
