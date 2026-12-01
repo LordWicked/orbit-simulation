@@ -1,6 +1,6 @@
 use std::fs::File;
 use std::io::{self, BufWriter, Write};
-use orbit_simulation::vector::*;
+use super::vector::*;
 
 /// Implementation of the **Forward Euler** method *(explizites Euler-Verfahren)* as a **first order** solver.
 /// 
@@ -48,10 +48,9 @@ pub fn eval(dt: Real, duration: Real) -> io::Result<()> {
         let a = Vector::<Acc>::new_acceleration(&r);
 
         // Calculates a timestep over the vector for Forward Euler.
-        r = r.add(v.to_pos(dt));
-        v = v.add(a.to_vel(dt));
+        r = r + (v.to_pos(dt));
+        v = v + (a.to_vel(dt));
     }
-
     
     let e = v.kinetic_energy() + r.potential_energy();
 
