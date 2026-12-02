@@ -1,0 +1,42 @@
+# Speichern unter: .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: Format & Clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Clippy (f64, inkl. Tests)
+        run: cargo clippy --all-targets -- -D warnings
+
+      # Nur Library und Binary: Die Tests sind (noch) auf f64-Werte festgelegt.
+      - name: Clippy (single-precision)
+        run: cargo clippy --lib --bins --features single-precision -- -D warnings
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      # --release, weil der Test mit dt = 1e-7 sonst unnötig lange läuft
+      - name: Run tests
+        run: cargo test --release
