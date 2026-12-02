@@ -9,7 +9,7 @@ use std::io::{self, BufWriter, Write};
 /// ### Defaults
 /// * r_0 = (1.0, 0.0, 0.0)
 /// * v_0 = (0.0, 0.5, 0.0)
-pub fn eval(dt: Real, duration: Real) -> io::Result<()> {
+pub fn eval(dt: Real, duration: Real) -> io::Result<(Real, Real, Real, Real)> {
     let t_max: u64 = Real::ceil(duration / dt) as u64;
 
     let mut r = Vector::<Pos>::new(1.0, 0.0, 0.0);
@@ -53,10 +53,24 @@ pub fn eval(dt: Real, duration: Real) -> io::Result<()> {
 
     let e = v.kinetic_energy() + r.potential_energy();
 
-    println!("Final total energy is {}", e);
-    println!("absolute energy error : {}", e - e_in);
-    println!("relative energy error : {}", (e - e_in) / e_in);
+    let e = calc_energies(e_in, e);
+
+    println!("Final total energy is {}", e.1);
+    println!("absolute energy error : {}", e.2);
+    println!("relative energy error : {}", e.3);
 
     stream.flush()?;
-    Ok(())
+    Ok(e)
+}
+
+/// Produces absolute and relative energy error
+/// ## Return
+/// (
+///     initial energy,
+///     final energy,
+///     absolute error,
+///     relative error,
+/// )
+fn calc_energies(e_in: Real, e: Real) -> (Real, Real, Real, Real) {
+    (e_in, e, e - e_in, (e - e_in) / e_in)
 }
