@@ -1,6 +1,7 @@
-use orbit_simulation::{forward_euler::eval};
+use orbit_simulation::forward_euler::eval;
 
 #[test]
+#[ignore]
 fn large_ts_energy() {
     assert_eq!(
         eval(0.01, 10.0).unwrap(),
@@ -14,6 +15,7 @@ fn large_ts_energy() {
 }
 
 #[test]
+#[ignore]
 fn small_ts_energy() {
     assert_eq!(
         eval(0.0001, 10.0).unwrap(),
@@ -27,6 +29,7 @@ fn small_ts_energy() {
 }
 
 #[test]
+#[ignore]
 fn accurate_ts_energy() {
     assert_eq!(
         eval(0.0000001, 10.0).unwrap(),

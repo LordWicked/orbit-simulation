@@ -35,7 +35,6 @@ pub fn eval(dt: Real, duration: Real) -> io::Result<(Real, Real, Real, Real)> {
         let t = ts as Real * dt;
         if ts >= t_thresh {
             let e = v.kinetic_energy() + r.potential_energy();
-            // println!("{} / {}", t, t_max);
             writeln!(
                 stream,
                 "{} {} {} {} {} {} {} {}",
@@ -55,9 +54,9 @@ pub fn eval(dt: Real, duration: Real) -> io::Result<(Real, Real, Real, Real)> {
 
     let e = calc_energies(e_in, e);
 
-    println!("Final total energy is {}", e.1);
-    println!("absolute energy error : {}", e.2);
-    println!("relative energy error : {}", e.3);
+    println!("Final total energy is {:.5e}", e.1);
+    println!("absolute energy error : {:.5e}", e.2);
+    println!("relative energy error : {:.5e}", e.3);
 
     stream.flush()?;
     Ok(e)
