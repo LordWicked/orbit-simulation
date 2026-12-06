@@ -1,7 +1,7 @@
 use orbit_simulation::{Real, forward_euler::eval};
 
 #[test]
-fn error_test() {
+fn euler_error_test() {
     let mut a: [(Real, Real); 4] = [(0.0, 0.0); 4];
     let mut dt = 0.0001;
     for i in 0..4 {
